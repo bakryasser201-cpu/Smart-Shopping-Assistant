@@ -1,0 +1,55 @@
+{
+  "saved_model_path": "models\\best_model.joblib",
+  "file_size_bytes": 23885643,
+  "algorithm": "RandomForestClassifier",
+  "training_row_count": 9864,
+  "selected_features": [
+    "Administrative",
+    "Informational",
+    "ProductRelated",
+    "ProductRelated_Duration",
+    "BounceRates",
+    "ExitRates",
+    "VisitorType",
+    "Weekend",
+    "Month",
+    "Administrative_Duration",
+    "Informational_Duration",
+    "TrafficType",
+    "SpecialDay"
+  ],
+  "feature_count": 13,
+  "model_hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 15,
+    "min_samples_leaf": 5,
+    "random_state": 42,
+    "n_jobs": 1,
+    "class_weight": "balanced"
+  },
+  "positive_class": true,
+  "decision_threshold": 0.5,
+  "decision_rule": "positive if positive_class_score >= decision_threshold",
+  "library_versions": {
+    "python": "3.14.4",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "joblib": "1.6.0"
+  },
+  "serialization_verification": {
+    "predictions_match": true,
+    "scores_match": true,
+    "loaded_pipeline_is_fitted": true,
+    "expected_feature_names_match": true,
+    "classifier_parameters_match": true,
+    "trained_tree_count": 300,
+    "threshold_rule_verified": true
+  },
+  "limitations": [
+    "The model was fitted only on the saved training partition.",
+    "The original held-out test partition was not evaluated in Step 06.",
+    "Purchase scores are uncalibrated model scores, not guaranteed real-world probabilities.",
+    "Joblib model files must be loaded only from trusted sources."
+  ]
+}

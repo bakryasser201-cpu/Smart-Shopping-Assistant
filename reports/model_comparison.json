@@ -1,0 +1,272 @@
+{
+  "dataset": {
+    "path": "data\\processed_data.csv",
+    "training_rows": 9864,
+    "held_out_test_rows": 2466,
+    "selected_feature_count": 9
+  },
+  "cross_validation_protocol": {
+    "method": "StratifiedGroupKFold",
+    "n_splits": 3,
+    "shuffle": true,
+    "random_state": 42,
+    "primary_scoring": "purchasing-class F1-score",
+    "positive_class": true,
+    "same_folds_for_all_algorithms": true
+  },
+  "models": {
+    "decision_tree": {
+      "algorithm": "DecisionTreeClassifier",
+      "cross_validation": {
+        "accuracy": {
+          "mean": 0.6040105971107178,
+          "std": 0.019019882545176846
+        },
+        "precision": {
+          "mean": 0.257102435535237,
+          "std": 0.005264136486881831
+        },
+        "recall": {
+          "mean": 0.8225278323510151,
+          "std": 0.031488710622583634
+        },
+        "f1": {
+          "mean": 0.3915029150266796,
+          "std": 0.0023820512663638637
+        },
+        "balanced_accuracy": {
+          "mean": 0.6932563018997343,
+          "std": 0.0016627519518238017
+        },
+        "roc_auc": {
+          "mean": 0.7546210231019378,
+          "std": 0.002278837333851689
+        },
+        "average_precision": {
+          "mean": 0.3181504012811281,
+          "std": 0.0034235099789534347
+        },
+        "fit_time": {
+          "mean": 0.07430807749430339,
+          "std": 0.0303028718310895
+        }
+      },
+      "best_hyperparameters": {
+        "classifier__max_depth": 5,
+        "classifier__random_state": 42,
+        "classifier__class_weight": "balanced"
+      },
+      "optimized": false
+    },
+    "random_forest": {
+      "algorithm": "RandomForestClassifier",
+      "cross_validation": {
+        "accuracy": {
+          "mean": 0.7053937634169792,
+          "std": 0.008621806573305956
+        },
+        "precision": {
+          "mean": 0.3013445524233161,
+          "std": 0.002222710724607198
+        },
+        "recall": {
+          "mean": 0.6843483955468238,
+          "std": 0.030195525562275057
+        },
+        "f1": {
+          "mean": 0.4182101729867913,
+          "std": 0.0036743093777524415
+        },
+        "balanced_accuracy": {
+          "mean": 0.6967985180300017,
+          "std": 0.0072888841219510845
+        },
+        "roc_auc": {
+          "mean": 0.7762839608619984,
+          "std": 0.0015806834855696316
+        },
+        "average_precision": {
+          "mean": 0.37062390301493936,
+          "std": 0.010468289682629233
+        },
+        "fit_time": {
+          "mean": 2.1789097785949707,
+          "std": 0.04412213334465717
+        }
+      },
+      "best_hyperparameters": {
+        "classifier__class_weight": "balanced",
+        "classifier__max_depth": 10,
+        "classifier__n_estimators": 200
+      },
+      "optimized": true,
+      "grid_configurations": 8
+    },
+    "gradient_boosting": {
+      "algorithm": "GradientBoostingClassifier",
+      "cross_validation": {
+        "accuracy": {
+          "mean": 0.8424574420331462,
+          "std": 0.00023123275805185948
+        },
+        "precision": {
+          "mean": 0.44695746675579434,
+          "std": 0.009768760706210989
+        },
+        "recall": {
+          "mean": 0.07662082514734775,
+          "std": 0.01398438539886223
+        },
+        "f1": {
+          "mean": 0.13038728260193336,
+          "std": 0.020465573951530373
+        },
+        "balanced_accuracy": {
+          "mean": 0.5296738880022552,
+          "std": 0.005727654718641133
+        },
+        "roc_auc": {
+          "mean": 0.7749200391470019,
+          "std": 0.0030016688457147975
+        },
+        "average_precision": {
+          "mean": 0.3525204320786249,
+          "std": 0.00435309424799642
+        },
+        "fit_time": {
+          "mean": 2.845645268758138,
+          "std": 0.6580394933349126
+        }
+      },
+      "best_hyperparameters": {
+        "classifier__learning_rate": 0.1,
+        "classifier__max_depth": 3,
+        "classifier__n_estimators": 150
+      },
+      "optimized": true,
+      "grid_configurations": 8
+    }
+  },
+  "majority_baseline": {
+    "algorithm": "Majority-class baseline",
+    "cross_validation": {
+      "accuracy": {
+        "mean": 0.8451946376557332,
+        "std": 3.844223081182984e-05
+      },
+      "precision": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "recall": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "f1": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "balanced_accuracy": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "roc_auc": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "average_precision": {
+        "mean": 0.15480536234426687,
+        "std": 3.8442230811795846e-05
+      },
+      "fit_time": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "best_hyperparameters": {},
+    "optimized": false,
+    "reference_only": true
+  },
+  "selected_model": {
+    "algorithm": "random_forest",
+    "best_hyperparameters": {
+      "classifier__class_weight": "balanced",
+      "classifier__max_depth": 10,
+      "classifier__n_estimators": 200
+    },
+    "preprocessing": "build_preprocessor() inside sklearn Pipeline"
+  },
+  "secondary_reused_holdout_evaluation": {
+    "metrics": {
+      "accuracy": 0.6889699918896999,
+      "precision": 0.2845982142857143,
+      "recall": 0.6692913385826772,
+      "f1": 0.39937353171495693,
+      "balanced_accuracy": 0.6809286429124417,
+      "roc_auc": 0.7705105207172843,
+      "average_precision": 0.39066075394569094
+    },
+    "confusion_matrix": {
+      "labels": [
+        false,
+        true
+      ],
+      "matrix": [
+        [
+          1444,
+          641
+        ],
+        [
+          126,
+          255
+        ]
+      ],
+      "TN": 1444,
+      "FP": 641,
+      "FN": 126,
+      "TP": 255
+    },
+    "test_rows": 2466,
+    "evaluation_type": "reused held-out evaluation after model selection"
+  },
+  "previous_decision_tree_holdout_evaluation": {
+    "metrics": {
+      "accuracy": 0.6459854014598541,
+      "precision": 0.259765625,
+      "recall": 0.6981627296587927,
+      "f1": 0.3786476868327402,
+      "balanced_accuracy": 0.6673067844936649,
+      "roc_auc": 0.7402430811256506,
+      "average_precision": 0.3077027010496604
+    },
+    "confusion_matrix": {
+      "labels": [
+        false,
+        true
+      ],
+      "matrix": [
+        [
+          1327,
+          758
+        ],
+        [
+          115,
+          266
+        ]
+      ],
+      "TN": 1327,
+      "FP": 758,
+      "FN": 115,
+      "TP": 266
+    },
+    "evaluation_type": "previous Decision Tree held-out evaluation"
+  },
+  "limitations": [
+    "Cross-validation results use only the saved training partition; they must not be directly compared with held-out test metrics.",
+    "The reused held-out evaluation was performed after locking the winner and was not used to change the model.",
+    "Genuinely independent evaluation requires new unseen data.",
+    "The dataset supports session-level predictions and does not prove real-time performance for a specific company.",
+    "No SMOTE, oversampling, undersampling, voting ensemble, or stacking was used.",
+    "The model was not permanently serialized; model saving is reserved for Step 06."
+  ]
+}

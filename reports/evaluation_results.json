@@ -1,0 +1,109 @@
+{
+  "dataset": {
+    "path": "data\\processed_data.csv",
+    "total_rows": 12330,
+    "selected_feature_count": 9
+  },
+  "split": {
+    "train_rows": 9864,
+    "test_rows": 2466,
+    "feature_group_overlap": 0,
+    "split_indices_path": "data\\split_indices.json"
+  },
+  "selected_model": {
+    "name": "balanced_tree",
+    "classifier": {
+      "type": "DecisionTreeClassifier",
+      "max_depth": 5,
+      "random_state": 42,
+      "class_weight": "balanced"
+    },
+    "preprocessing": "ColumnTransformer with OneHotEncoder(handle_unknown='ignore')"
+  },
+  "positive_class": {
+    "value": true,
+    "meaning": "purchasing session"
+  },
+  "final_test_metrics": {
+    "accuracy": 0.6459854014598541,
+    "precision": 0.259765625,
+    "recall": 0.6981627296587927,
+    "f1": 0.3786476868327402,
+    "balanced_accuracy": 0.6673067844936649,
+    "roc_auc": 0.7402430811256506,
+    "average_precision": 0.3077027010496604
+  },
+  "majority_baseline_metrics": {
+    "accuracy": 0.8454987834549879,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "balanced_accuracy": 0.5,
+    "roc_auc": 0.5,
+    "average_precision": 0.15450121654501217
+  },
+  "confusion_matrix": {
+    "labels": [
+      false,
+      true
+    ],
+    "matrix": [
+      [
+        1327,
+        758
+      ],
+      [
+        115,
+        266
+      ]
+    ],
+    "TN": 1327,
+    "FP": 758,
+    "FN": 115,
+    "TP": 266
+  },
+  "test_class_counts": {
+    "False": 2085,
+    "True": 381
+  },
+  "classification_report": {
+    "No purchase": {
+      "precision": 0.920249653259362,
+      "recall": 0.6364508393285372,
+      "f1-score": 0.7524808619223136,
+      "support": 2085
+    },
+    "Purchase": {
+      "precision": 0.259765625,
+      "recall": 0.6981627296587927,
+      "f1-score": 0.3786476868327402,
+      "support": 381
+    },
+    "accuracy": 0.6459854014598541,
+    "macro avg": {
+      "precision": 0.590007639129681,
+      "recall": 0.6673067844936649,
+      "f1-score": 0.5655642743775269,
+      "support": 2466
+    },
+    "weighted avg": {
+      "precision": 0.8182040673847404,
+      "recall": 0.6459854014598541,
+      "f1-score": 0.69472318158609,
+      "support": 2466
+    }
+  },
+  "previous_validation_metrics": {
+    "accuracy": 0.5869,
+    "precision": 0.2498,
+    "recall": 0.8301,
+    "f1": 0.384
+  },
+  "limitations": [
+    "The held-out test set was evaluated once after model selection.",
+    "predict_proba scores are not claimed to be calibrated real-world purchase probabilities, especially with class weighting.",
+    "Feature importance describes model usage and does not establish causation.",
+    "The dataset supports session-level evaluation, not verified real-time performance for a specific company.",
+    "No permanent model serialization was created; that is reserved for Step 06."
+  ]
+}

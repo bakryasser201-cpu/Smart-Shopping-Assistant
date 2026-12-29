@@ -1,0 +1,20 @@
+# Virtual environments and Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.streamlit/machine_id_v4
+.streamlit/secrets.toml
+.vscode/
+*.code-workspace
+*.key
+*.pem
+
+# Redundant downloaded archive
+data/*.zip

@@ -1,0 +1,14 @@
+{
+  "selected_algorithm": "random_forest",
+  "best_hyperparameters": {
+    "classifier__class_weight": "balanced",
+    "classifier__max_depth": 10,
+    "classifier__n_estimators": 200
+  },
+  "preprocessing": {
+    "function": "build_preprocessor",
+    "categorical_encoder": "OneHotEncoder(handle_unknown='ignore')",
+    "fit_scope": "complete saved training partition after model selection"
+  },
+  "recreate_without_grid_search": true
+}
